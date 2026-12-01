@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "166594564593",
+    "project_id": "tealense",
+    "storage_bucket": "tealense.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:166594564593:android:cc5af80e19e88e68113450",
+        "android_client_info": {
+          "package_name": "com.example.tealense"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA1vNP1fJSksCDdKPOR9Lwz96yATNEl1dA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
