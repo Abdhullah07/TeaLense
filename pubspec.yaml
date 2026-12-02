@@ -59,6 +59,7 @@ dev_dependencies:
   # rules and activating additional ones.
   flutter_lints: ^6.0.0
   flutter_launcher_icons: ^0.14.4
+  flutter_native_splash: ^2.4.8
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
@@ -110,3 +111,10 @@ flutter_launcher_icons:
       image_path: "assets/icon/tealense_logo.png"
       adaptive_icon_background: "#1B4430"
       adaptive_icon_foreground: "assets/icon/tealense_logo.png"
+
+flutter_native_splash:
+  color: "#1B4430"
+  image: assets/icon/tealense_logo1.png
+  android_12:
+    color: "#1B4430"
+    image: assets/icon/tealense_logo1.png

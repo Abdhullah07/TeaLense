@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:tealense/screens/onboarding_screen.dart';
 import 'package:tealense/services/auth_service.dart';
 import 'package:tealense/services/training_export.dart';
 import 'package:tealense/state/history_store.dart';
@@ -278,6 +279,16 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       ]),
                       const _SectionLabel('About'),
                       _Section(children: [
+                        _Tile(
+                          icon: Icons.slideshow_rounded,
+                          title: 'App tour',
+                          subtitle: 'See the quick guide again',
+                          onTap: () => Navigator.of(context).push(
+                            MaterialPageRoute(
+                              builder: (_) => const OnboardingScreen(replay: true),
+                            ),
+                          ),
+                        ),
                         _Tile(
                           icon: Icons.eco_outlined,
                           title: 'TeaLense',

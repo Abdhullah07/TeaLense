@@ -6,9 +6,12 @@ import 'package:tealense/firebase_options.dart';
 import 'package:tealense/screens/create_account_screen.dart';
 import 'package:tealense/screens/forgot_password_screen.dart';
 import 'package:tealense/screens/main_shell.dart';
+import 'package:tealense/screens/onboarding_screen.dart';
 import 'package:tealense/screens/sign_in_screen.dart';
+import 'package:tealense/screens/splash_screen.dart';
 import 'package:tealense/services/auth_service.dart';
 import 'package:tealense/services/connectivity_monitor.dart';
+import 'package:tealense/state/onboarding_store.dart';
 import 'package:tealense/theme/app_colors.dart';
 import 'package:tealense/theme/theme_controller.dart';
 import 'package:tealense/widgets/offline_banner.dart';
@@ -18,6 +21,9 @@ Future<void> main() async {
 
   // Load the saved light/dark choice before the first screen is drawn.
   await ThemeController.instance.load();
+
+  // Has the first-time tutorial been seen on this phone?
+  await OnboardingStore.load();
 
   // Start watching the internet connection (for the offline banner).
   ConnectivityMonitor.instance.start();
@@ -79,6 +85,10 @@ class _TeaLenseAppState extends State<TeaLenseApp> {
   Route<dynamic> _buildRoute(RouteSettings settings) {
     final Widget page;
     switch (settings.name) {
+      case '/splash':
+        page = const SplashScreen();
+      case '/onboarding':
+        page = const OnboardingScreen();
       case '/home':
         page = const MainShell();
       case '/create':
@@ -118,7 +128,9 @@ class _TeaLenseAppState extends State<TeaLenseApp> {
       // Start with only the sign in screen in the navigator. (With a plain
       // initialRoute, Flutter also adds a hidden '/' route underneath it.)
       onGenerateInitialRoutes: (_) => [
-        _buildRoute(RouteSettings(name: widget.startRoute)),
+        // The splash screen decides where to go next: the tutorial (first
+        // time), Home (signed in), or the sign in screen.
+        _buildRoute(const RouteSettings(name: '/splash')),
       ],
       onGenerateRoute: _buildRoute,
       // Shows the offline banner above every screen.
